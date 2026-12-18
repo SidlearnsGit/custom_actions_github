@@ -1,5 +1,10 @@
 name: cache-dependencies_action
 description: creating this action to use it in other workflows of this project
+inputs: 
+   caching:
+    description: Trying inputs to check its working
+    required: false
+    default: 'true'
 runs:
   using: 'composite'
   steps:  
@@ -10,6 +15,6 @@ runs:
          path: node_modules
          key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
     - name: Install dependencies
-      if: steps.cache.outputs.cache-hit != 'true'
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
       run: npm ci
       shell: bash
