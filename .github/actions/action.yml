@@ -5,6 +5,10 @@ inputs:
     description: Trying inputs to check its working
     required: false
     default: 'true'
+outputs:
+    output_cache:
+      description: checking the output for this custom action
+      value: ${{steps.check-dependency.outputs.output_dependency}}
 runs:
   using: 'composite'
   steps:  
@@ -16,6 +20,9 @@ runs:
          path: node_modules
          key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
     - name: Install dependencies
+      id: check-dependency
       if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != 'true'
-      run: npm ci
+      run: |
+        echo " output_dependency=${{inputs.caching}} >> $GITHUB_OUTPUT "
+        npm ci
       shell: bash

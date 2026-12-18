@@ -13,6 +13,7 @@ jobs:
         uses: ./.github/actions
         with:
           caching: 'false'
+        run: echo "dependency cached? ${{outputs.output_cache}}"
       - name: Lint code
         run: npm run lint
   test:
