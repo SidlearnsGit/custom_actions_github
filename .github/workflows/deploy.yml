@@ -15,7 +15,7 @@ jobs:
         with:
           caching: 'false'
       - name: outputs information
-        run: echo "dependency cached? ${{outputs.output_cache}}"
+        run: echo "dependency cached? ${{steps.outputid.outputs.output_cache}}"
       - name: Lint code
         run: npm run lint
   test:
