@@ -10,9 +10,11 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: custom actions & dependencies
+        id: outputid
         uses: ./.github/actions
         with:
           caching: 'false'
+      - name: outputs information
         run: echo "dependency cached? ${{outputs.output_cache}}"
       - name: Lint code
         run: npm run lint
